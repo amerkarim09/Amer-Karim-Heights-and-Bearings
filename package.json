@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-heights-and-bearings",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heights and bearings by Amer Karim: angles of elevation and depression, a tower seen from two points, and a journey split into north and east with the bearing home",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

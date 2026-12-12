@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Heights and Bearings</title>
+<style>
+${CSS}
+</style>
+<header>
+  <h1>Amer Karim — Heights and Bearings</h1>
+  <p>زوايا الارتفاع والانخفاض، وبرج من نقطتين، والاتجاه والإزاحة شمالاً وشرقاً</p>
+</header>
+<main>
+<section>
+  <h2>1) ارتفاع من زاوية ارتفاع</h2>
+  <div class="grid">
+    <div><label for="d">المسافة الأفقية (m)</label><input id="d" value="50"></div>
+    <div><label for="a">زاوية الارتفاع (درجة)</label><input id="a" value="30"></div>
+    <div><label for="h">أو الارتفاع المعلوم (m)</label><input id="h" value=""></div>
+  </div>
+  <p class="hint">الارتفاع = المسافة × tan(الزاوية). لو كتبت الارتفاع، الصفحة بتحسب المسافة المطلوبة بدلها.</p>
+  <p style="margin-top:12px"><button onclick="runHeight()">احسب</button></p>
+  <div id="hout"></div>
+</section>
+<section>
+  <h2>2) برج من نقطتين على خط واحد</h2>
+  <div class="grid">
+    <div><label for="sep">المسافة بين النقطتين (m)</label><input id="sep" value="40"></div>
+    <div><label for="near">الزاوية القريبة (درجة)</label><input id="near" value="45"></div>
+    <div><label for="far">الزاوية البعيدة (درجة)</label><input id="far" value="30"></div>
+  </div>
+  <p class="hint">الارتفاع = المسافة ÷ (cot البعيدة − cot القريبة).</p>
+  <p style="margin-top:12px"><button onclick="runTower()">احسب</button></p>
+  <div id="tout"></div>
+</section>
+<section>
+  <h2>3) اتجاه ومسافة</h2>
+  <div class="grid">
+    <div><label for="dist">المسافة (km)</label><input id="dist" value="10"></div>
+    <div><label for="brg">الاتجاه (درجة من الشمال)</label><input id="brg" value="60"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runBearing()">احسب</button></p>
+  <div id="bout"></div>
+  <div class="grid" style="margin-top:14px">
+    <div><label for="north">إزاحة شمالاً (km)</label><input id="north" value="5"></div>
+    <div><label for="east">إزاحة شرقاً (km)</label><input id="east" value="8.660254"></div>
+  </div>
+  <p style="margin-top:10px"><button onclick="runFrom()">الاتجاه من الإزاحة</button></p>
+  <div id="fout"></div>
+</section>
+<footer>Amer Karim · ارتفاعات واتجاهات · كل رقم من lib.js نفسه اللي الاختبارات بتشتغل عليه</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function num(id){return Number(document.getElementById(id).value);}
+function fail(id,e){document.getElementById(id).innerHTML='<p class="err">'+e.message+'</p>';}
+function row(t,v){return '<tr><th>'+t+'</th><td class="num">'+v+'</td></tr>';}
+function f(v){return Number(v).toFixed(4);}
+function runHeight(){
+  try{
+    var hv=document.getElementById('h').value.trim();
+    if(hv!==''){
+      var d=HeightsAndBearings.distanceFromHeight(Number(hv),num('a'));
+      document.getElementById('hout').innerHTML='<div class="big">المسافة = <span class="ltr">'+f(d)+' m</span></div>';
+    }else{
+      var h=HeightsAndBearings.heightFromElevation(num('d'),num('a'));
+      document.getElementById('hout').innerHTML='<div class="big">الارتفاع = <span class="ltr">'+f(h)+' m</span></div>';
+    }
+  }catch(e){fail('hout',e);}
+}
+function runTower(){
+  try{
+    var h=HeightsAndBearings.heightFromTwoAngles(num('sep'),num('near'),num('far'));
+    document.getElementById('tout').innerHTML='<div class="big">ارتفاع البرج = <span class="ltr">'+f(h)+' m</span></div>';
+  }catch(e){fail('tout',e);}
+}
+function runBearing(){
+  try{
+    var c=HeightsAndBearings.components(num('dist'),num('brg'));
+    var back=HeightsAndBearings.backBearing(num('brg'));
+    document.getElementById('bout').innerHTML='<table>'+
+      row('شمالاً (km)',f(c.north))+row('شرقاً (km)',f(c.east))+row('اتجاه الرجوع (درجة)',f(back))+'</table>';
+  }catch(e){fail('bout',e);}
+}
+function runFrom(){
+  try{
+    var r=HeightsAndBearings.fromComponents(num('north'),num('east'));
+    document.getElementById('fout').innerHTML='<table>'+row('الاتجاه (درجة)',f(r.bearing))+row('المسافة (km)',f(r.distance))+'</table>';
+  }catch(e){fail('fout',e);}
+}
+</script>
+</html>
